@@ -1,0 +1,270 @@
+{
+  "name": "Mail.reg",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1G9IiSX2RJbTMwbiXUrLwlncHwUI3b_GKF50itBFCdXw",
+          "mode": "list",
+          "cachedResultName": "IBM REGISTRATION(Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1G9IiSX2RJbTMwbiXUrLwlncHwUI3b_GKF50itBFCdXw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 503244155,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1G9IiSX2RJbTMwbiXUrLwlncHwUI3b_GKF50itBFCdXw/edit#gid=503244155"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -416,
+        -16
+      ],
+      "id": "3b053063-463e-4073-b523-eb578331a38a",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "R7ZimiClXxLf2sG7",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "54dff231-16db-4176-a47f-6ef15dbe9df2",
+              "leftValue": "={{ $json['Mail Sent'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -192,
+        -16
+      ],
+      "id": "25eb7467-d41b-4642-8667-88b6ce8fdac9",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['EMAIL ID'] }}",
+        "subject": "YOUR RESPONSE IS SUCCESSFULLY RECEIVED!",
+        "message": "=\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Registration Confirmed</title>\n</head>\n\n<body style=\"margin: 0; padding: 0; background-color: #f4f6f9; font-family: Arial, Helvetica, sans-serif;\">\n\n    <div style=\"max-width: 600px; margin: 30px auto; background-color: #ffffff; border-radius: 10px; overflow: hidden;\">\n\n        <!-- Header -->\n        <div style=\"background-color: #1d4ed8; color: #ffffff; text-align: center; padding: 25px 20px;\">\n            <h1 style=\"margin: 0; font-size: 25px; letter-spacing: 1px;\">\n                REGISTRATION CONFIRMED\n            </h1>\n            <p style=\"margin: 10px 0 0; font-size: 14px;\">\n                IBM Student Community\n            </p>\n        </div>\n\n        <!-- Email Content -->\n        <div style=\"padding: 30px; color: #333333; font-size: 15px; line-height: 1.8;\">\n\n            <p style=\"margin-top: 0;\">\n                Hi {{ $json.NAME }},\n            </p>\n\n            <p>\n                Thank you for registering for our\n                <strong>IBM Student Community initiative!</strong>\n            </p>\n\n            <p>\n                We're happy to confirm that we have received your registration successfully.\n            </p>\n\n            <!-- Registration Details -->\n            <div style=\"background-color: #f4f7fb; border-left: 4px solid #1d4ed8; padding: 20px; margin: 25px 0; border-radius: 5px;\">\n\n                <h2 style=\"margin: 0 0 15px; color: #1d4ed8; font-size: 18px;\">\n                    Your Registration Details\n                </h2>\n\n                <table style=\"width: 100%; border-collapse: collapse; font-size: 15px;\">\n                    <tr>\n                        <td style=\"padding: 8px 0; width: 100px; font-weight: bold;\">\n                            Name:\n                        </td>\n                        <td style=\"padding: 8px 0;\">\n                            {{ $json.NAME }}\n                        </td>\n                    </tr>\n\n                    <tr>\n                        <td style=\"padding: 8px 0; font-weight: bold;\">\n                            Roll No:\n                        </td>\n                        <td style=\"padding: 8px 0;\">\n                            {{ $json['ROLL NO'] }}\n                        </td>\n                    </tr>\n                </table>\n\n            </div>\n\n            <p>\n                Your registration details have been recorded. Please keep an eye on your inbox for future announcements, learning opportunities, workshops, and community updates.\n            </p>\n\n            <p>\n                If you have any questions, please reply to this email.\n            </p>\n\n            <p style=\"margin-top: 25px;\">\n                Best regards,<br>\n                <strong>IBM Student Community Team</strong>\n            </p>\n\n        </div>\n\n        <!-- Footer -->\n        <div style=\"background-color: #f4f6f9; text-align: center; padding: 15px; color: #777777; font-size: 12px;\">\n            This is an automated registration confirmation email.\n        </div>\n\n    </div>\n\n</body>\n</html>",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        32,
+        -96
+      ],
+      "id": "8c942d34-c577-47f8-9f8c-8e25d11b8961",
+      "name": "Send a message",
+      "webhookId": "cced6632-0a48-41bd-9bff-96abe473c7f4",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "1audSZFct2m9UG1K",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1G9IiSX2RJbTMwbiXUrLwlncHwUI3b_GKF50itBFCdXw",
+          "mode": "list",
+          "cachedResultName": "IBM REGISTRATION(Responses)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1G9IiSX2RJbTMwbiXUrLwlncHwUI3b_GKF50itBFCdXw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 503244155,
+          "mode": "list",
+          "cachedResultName": "Form Responses 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1G9IiSX2RJbTMwbiXUrLwlncHwUI3b_GKF50itBFCdXw/edit#gid=503244155"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "EMAIL ID": "={{ $('Google Sheets Trigger').item.json['EMAIL ID'] }}",
+            "Mail Sent": "yes"
+          },
+          "matchingColumns": [
+            "EMAIL ID"
+          ],
+          "schema": [
+            {
+              "id": "Timestamp",
+              "displayName": "Timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "NAME",
+              "displayName": "NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ROLL NO",
+              "displayName": "ROLL NO",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "EMAIL ID",
+              "displayName": "EMAIL ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "COLLEGE",
+              "displayName": "COLLEGE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Mail Sent",
+              "displayName": "Mail Sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        256,
+        -92
+      ],
+      "id": "aa981074-1b9c-40a4-8eb4-ba5abd66a06d",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "TDUzThNomDJ6mQZZ",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": {
+    "node:Google Sheets Trigger": {
+      "documentId": "1G9IiSX2RJbTMwbiXUrLwlncHwUI3b_GKF50itBFCdXw",
+      "sheetId": 503244155,
+      "lastIndexChecked": 2
+    }
+  },
+  "pinData": {},
+  "triggerCount": 1,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "active": true
+}
